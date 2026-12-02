@@ -1,0 +1,22 @@
+{% if session_info %}
+<section class="session-box">
+    <h3>Your session</h3>
+
+    <p>
+        Logged in as <strong>{{ session_info.username }}</strong>
+        since {{ session_info.login_at|date:"d M Y, H:i" }}.
+        Pages viewed in this session: <strong>{{ session_info.page_count }}</strong>.
+        You are logged out automatically after {{ session_info.timeout_minutes }} minutes of inactivity.
+    </p>
+
+    <h4>Recently visited pages</h4>
+    <ul>
+        {% for page in session_info.recent_pages %}
+        <li>
+            <a href="{{ page.url }}">{{ page.title }}</a>
+            <span class="session-time">- {{ page.at|date:"d M Y, H:i" }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}

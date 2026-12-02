@@ -1,0 +1,27 @@
+        <h2>Users</h2>
+
+        <p>All user accounts.</p>
+
+        <table class="data-table">
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Groups</th>
+                <th>Status</th>
+            </tr>
+
+            {% for account in users %}
+            <tr>
+                <td>{{ account.username }}</td>
+                <td>{{ account.email|default:"-" }}</td>
+                <td>
+                    {% for group in account.groups.all %}{{ group.name }}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}
+                </td>
+                <td>{% if account.is_active %}Active{% else %}Inactive{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No users available.</td>
+            </tr>
+            {% endfor %}
+        </table>

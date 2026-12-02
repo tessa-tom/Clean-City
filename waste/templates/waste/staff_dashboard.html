@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clean City - Staff Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <header>
+        <h1>Clean City</h1>
+        <p>Staff Dashboard</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'staff_dashboard' %}">My Pickups</a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </nav>
+
+    {% include 'waste/session_box.html' %}
+
+    <section>
+
+        <h2>Welcome, {{ staff.name }}</h2>
+
+        <p>Employee ID: {{ staff.employee_id }} | Phone: {{ staff.phone }}</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+    </section>
+
+
+    <!-- PICKUPS TO DO -->
+
+    <section>
+
+        <h2>Pickups Assigned to Me</h2>
+
+        <p>
+            Collect the waste, take it to the recycling center and, once the center
+            has received it, enter the recycled quantity and mark the pickup as completed.
+        </p>
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>Customer</th>
+                <th>Pickup Address</th>
+                <th>Waste Type</th>
+                <th>Quantity (kg)</th>
+                <th>Pickup Date</th>
+                <th>Recycling Center</th>
+                <th>Center Received It?</th>
+            </tr>
+
+            {% for item in to_do %}
+
+            <tr>
+                <td>
+                    {{ item.request.name }}<br>
+                    {{ item.request.email }}
+                </td>
+                <td>{{ item.request.address }}</td>
+                <td>{{ item.request.waste_type }}</td>
+                <td>{{ item.request.quantity }}</td>
+                <td>{{ item.request.scheduled_date|default:"Not Scheduled" }}</td>
+                <td>
+                    {% if item.center %}
+                        {{ item.center.center_name }}<br>
+                        {{ item.center.address }}<br>
+                        {{ item.center.contact_number }}
+                    {% else %}
+                        Not Assigned
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if item.center %}
+                    <form method="POST" action="{% url 'complete_pickup' item.id %}">
+                        {% csrf_token %}
+
+                        <label>Quantity Recycled (kg):</label>
+                        <input type="number"
+                               name="quantity"
+                               min="0.01"
+                               max="{{ item.request.quantity|stringformat:'s' }}"
+                               step="0.01"
+                               value="{{ item.request.quantity|stringformat:'s' }}"
+                               required>
+
+                        <br><br>
+
+                        <button type="submit"
+                                onclick="return confirm('Has the recycling center received this waste?');">
+                            Mark as Completed
+                        </button>
+                    </form>
+                    {% else %}
+                        Waiting for the admin to assign a center
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="7">You have no pending pickups.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </section>
+
+
+    <!-- COMPLETED PICKUPS -->
+
+    <section>
+
+        <h2>Completed Pickups</h2>
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>Customer</th>
+                <th>Waste Type</th>
+                <th>Quantity (kg)</th>
+                <th>Recycling Center</th>
+                <th>Status</th>
+            </tr>
+
+            {% for item in completed %}
+            <tr>
+                <td>{{ item.request.name }}</td>
+                <td>{{ item.request.waste_type }}</td>
+                <td>{{ item.request.quantity }}</td>
+                <td>{{ item.center.center_name|default:"-" }}</td>
+                <td>{{ item.request.status }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No completed pickups yet.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Clean City | Staff Panel</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Green Clean City colours for the normal Django admin pages
+   (lists, add and edit forms). Same green as style.css. */
+
+html[data-theme="light"],
+:root {
+    --primary: #218838;
+    --secondary: #218838;
+    --accent: #ffffff;
+
+    --header-color: #ffffff;
+    --header-branding-color: #ffffff;
+
+    --breadcrumbs-fg: #e0f2e5;
+    --breadcrumbs-bg: #333333;
+
+    --link-fg: #218838;
+    --link-hover-color: #176b2b;
+    --link-selected-fg: #218838;
+
+    --button-bg: #218838;
+    --button-hover-bg: #176b2b;
+    --default-button-bg: #218838;
+    --default-button-hover-bg: #176b2b;
+
+    --selected-row: #e0f2e5;
+}
+
+body {
+    background-color: #f4f7f4;
+}
+
+/* "Admin Dashboard" link in the top bar */
+.dashboard-link {
+    color: white;
+    font-weight: bold;
+    text-decoration: underline;
+}

@@ -1,0 +1,43 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }} - Clean City</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <header>
+        <h1>Clean City</h1>
+        <p>{{ title }}</p>
+    </header>
+
+    <main class="container">
+
+        <h2>{{ title }}</h2>
+
+        {% for message in messages %}
+            <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">{{ button_text }}</button>
+        </form>
+
+        <br>
+
+        <a href="{% url 'admin_dashboard' %}">
+            Back to Admin Dashboard
+        </a>
+
+    </main>
+
+</body>
+</html>

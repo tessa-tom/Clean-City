@@ -1,0 +1,221 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clean City - Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <header>
+        <h1>Clean City</h1>
+        <p>Admin Dashboard</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+        <a href="#requests">Requests</a>
+        <a href="#staff">Staff</a>
+        <a href="#recycling">Recycling</a>
+        {% if user.is_staff %}
+            <a href="{% url 'admin:password_change' %}">Change Password</a>
+        {% endif %}
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </nav>
+
+    {% include 'waste/session_box.html' %}
+
+    <!-- Welcome banner -->
+    <section class="admin-banner">
+        <h2>Welcome to Clean City Admin</h2>
+        <p>Manage pickup requests, staff, recycling centers and feedback from one place.</p>
+        <p class="admin-user">Logged in as <strong>{{ user.get_username }}</strong></p>
+    </section>
+
+    {% if messages %}
+    <section>
+        {% for message in messages %}
+            <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- Overview boxes -->
+    <section>
+        <h2>Overview</h2>
+        <p class="section-note">Where all pickup requests stand right now.</p>
+
+        <div class="stat-grid">
+            {% for item in stats %}
+            <a class="stat-box stat-{{ item.color }}" href="{{ item.link }}">
+                <span class="stat-icon">{{ item.icon }}</span>
+                <span class="stat-label">{{ item.label }}</span>
+                <span class="stat-number">{{ item.value }}</span>
+                <span class="stat-note">{{ item.note }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Module cards (the old Django admin home page) -->
+    {% if modules %}
+    <section>
+        <h2>Manage Clean City</h2>
+        <p class="section-note">Choose a module to view its records.</p>
+
+        <div class="module-grid">
+            {% for module in modules %}
+            <div class="module-card">
+                <div class="module-top">
+                    <span class="module-icon">{{ module.icon }}</span>
+                    <span class="module-count">{{ module.count }} record{{ module.count|pluralize }}</span>
+                </div>
+                <h3>{{ module.name }}</h3>
+                <p>{{ module.description }}</p>
+
+                <div class="module-actions">
+                    {% if module.list_url %}
+                        <a class="button button-outline" href="{{ module.list_url }}">View All</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Recycling statistics -->
+    <section id="recycling">
+        <h2>Recycling Statistics</h2>
+        <p class="section-note">
+            {{ recycling.record_count }} recycling record{{ recycling.record_count|pluralize }}
+            from {{ recycling.center_count }} recycling center{{ recycling.center_count|pluralize }}.
+        </p>
+
+        <div class="chart-grid">
+
+            <div class="chart-box">
+                <h3>Recycled by Waste Type (kg)</h3>
+                {% for bar in recycling.type_bars %}
+                <div class="bar-row">
+                    <span class="bar-label">{{ bar.label }}</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: {{ bar.percent }}%;"></div></div>
+                    <span class="bar-count">{{ bar.count|floatformat:"-2" }}</span>
+                </div>
+                {% empty %}
+                <p>Nothing has been recycled yet.</p>
+                {% endfor %}
+            </div>
+
+            <div class="chart-box">
+                <h3>Recycled by Recycling Center (kg)</h3>
+                {% for bar in recycling.center_bars %}
+                <div class="bar-row">
+                    <span class="bar-label">{{ bar.label }}</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: {{ bar.percent }}%;"></div></div>
+                    <span class="bar-count">{{ bar.count|floatformat:"-2" }}</span>
+                </div>
+                {% empty %}
+                <p>Nothing has been recycled yet.</p>
+                {% endfor %}
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Pickup requests -->
+    <section id="requests">
+
+        {% include 'waste/partials/requests_table.html' %}
+
+    </section>
+
+
+    <section>
+
+        <h2>Waste Collection Statistics</h2>
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Waste Type</th>
+                    <th>Total Collected (kg)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in statistics %}
+
+                <tr>
+                    <td>{{ item.waste_type }}</td>
+                    <td>{{ item.total|floatformat:2 }} kg</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="2">No waste has been collected yet.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <h3>Total Waste Collected: {{ total_waste|floatformat:2 }} kg</h3>
+
+    </section>
+
+
+    <section>
+
+        {% include 'waste/partials/feedback_table.html' %}
+
+    </section>
+
+        
+<section>
+
+    {% include 'waste/partials/staff_table.html' %}
+
+</section>
+
+
+        <section>
+
+        {% include 'waste/partials/assignments_table.html' %}
+
+    </section>
+
+        <section>
+
+        {% include 'waste/partials/centers_table.html' %}
+
+    </section>
+
+        <section>
+
+        {% include 'waste/partials/records_table.html' %}
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 Clean City | Admin Panel</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+        <h2>User Feedback</h2>
+
+        <p>Comments and suggestions submitted by users.</p>
+
+        <table class="data-table">
+
+            <tr>
+                <th>Username</th>
+                <th>Feedback Comment</th>
+                <th>Date Submitted</th>
+            </tr>
+
+            {% for feedback in feedbacks %}
+
+            <tr>
+                <td>{{ feedback.user.username }}</td>
+                <td>{{ feedback.comment }}</td>
+                <td>{{ feedback.created_at|date:"d-m-Y" }}</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="3">
+                    No feedback has been submitted yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>

@@ -1,0 +1,80 @@
+        <h2>Recycling Centers</h2>
+
+        <a href="{% url 'add_center' %}">
+            <button type="button">+ Add Recycling Center</button>
+        </a>
+
+        <br><br>
+
+        <table class="data-table">
+            <tr>
+                <th>Center Name</th>
+                <th>Address</th>
+                <th>Contact Number</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for center in centers %}
+            <tr>
+                <td>{{ center.center_name }}</td>
+                <td>{{ center.address }}</td>
+                <td>{{ center.contact_number }}</td>
+
+                <td>
+                    {% if center.is_active %}
+                        Active
+                    {% else %}
+                        Inactive
+                    {% endif %}
+                </td>
+
+                <td>
+
+                    <!-- Edit Center -->
+                    <a href="{% url 'edit_center' center.id %}">
+                        Edit
+                    </a>
+
+                    {% if center.is_active %}
+
+                    <!-- Deactivate Center -->
+                    <form method="POST"
+                          action="{% url 'deactivate_center' center.id %}"
+                          style="display:inline;">
+
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+                        <button type="submit">
+                            Deactivate
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                    <!-- Activate Center -->
+                    <form method="POST"
+                          action="{% url 'activate_center' center.id %}"
+                          style="display:inline;">
+
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+                        <button type="submit">
+                            Activate
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No recycling centers added yet.</td>
+            </tr>
+            {% endfor %}
+        </table>

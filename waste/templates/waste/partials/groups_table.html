@@ -1,0 +1,21 @@
+        <h2>Groups</h2>
+
+        <p>User groups such as Admin, Staff and User.</p>
+
+        <table class="data-table">
+            <tr>
+                <th>Group Name</th>
+                <th>Members</th>
+            </tr>
+
+            {% for group in groups %}
+            <tr>
+                <td>{{ group.name }}</td>
+                <td>{{ group.user_set.count }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No groups available.</td>
+            </tr>
+            {% endfor %}
+        </table>

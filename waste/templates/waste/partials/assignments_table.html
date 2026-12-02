@@ -1,0 +1,31 @@
+        <h2>Pickup Assignments</h2>
+
+        <table class="data-table">
+            <tr>
+                <th>Assignment ID</th>
+                <th>Request ID</th>
+                <th>Staff Member</th>
+                <th>Recycling Center</th>
+                <th>Assigned Date</th>
+            </tr>
+
+            {% for assignment in assignments %}
+            <tr>
+                <td>{{ assignment.id }}</td>
+                <td>{{ assignment.request.id }}</td>
+                <td>{{ assignment.staff.name }}</td>
+                <td>
+                    {% if assignment.center %}
+                        {{ assignment.center.center_name }}
+                    {% else %}
+                        Not Assigned
+                    {% endif %}
+                </td>
+                <td>{{ assignment.assigned_date }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No pickup assignments yet.</td>
+            </tr>
+            {% endfor %}
+        </table>

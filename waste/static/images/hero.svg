@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="Clean city illustration with a recycling truck, bins, trees and buildings">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe8f5"/>
+      <stop offset="1" stop-color="#e9f8ec"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sky -->
+  <rect width="600" height="420" rx="24" fill="url(#sky)"/>
+  <circle cx="500" cy="80" r="42" fill="#ffe27a"/>
+  <circle cx="500" cy="80" r="58" fill="#ffe27a" opacity=".25"/>
+
+  <!-- clouds -->
+  <g fill="#fff" opacity=".9">
+    <ellipse cx="110" cy="70" rx="46" ry="16"/>
+    <ellipse cx="145" cy="60" rx="30" ry="14"/>
+    <ellipse cx="330" cy="105" rx="40" ry="13"/>
+    <ellipse cx="358" cy="96" rx="26" ry="11"/>
+  </g>
+
+  <!-- far hills -->
+  <path d="M0 270 Q120 200 240 255 T480 240 T600 260 V330 H0Z" fill="#b7e0b4"/>
+
+  <!-- buildings -->
+  <g>
+    <rect x="60" y="170" width="70" height="170" rx="4" fill="#7aa7c7"/>
+    <rect x="140" y="130" width="60" height="210" rx="4" fill="#5f8fb4"/>
+    <rect x="210" y="190" width="80" height="150" rx="4" fill="#8fb8d4"/>
+    <rect x="410" y="150" width="70" height="190" rx="4" fill="#6c9cbf"/>
+    <rect x="490" y="200" width="60" height="140" rx="4" fill="#8fb8d4"/>
+  </g>
+  <g fill="#e8f4fb" opacity=".9">
+    <rect x="72" y="186" width="12" height="12"/><rect x="100" y="186" width="12" height="12"/>
+    <rect x="72" y="214" width="12" height="12"/><rect x="100" y="214" width="12" height="12"/>
+    <rect x="72" y="242" width="12" height="12"/><rect x="100" y="242" width="12" height="12"/>
+    <rect x="152" y="148" width="12" height="12"/><rect x="176" y="148" width="12" height="12"/>
+    <rect x="152" y="176" width="12" height="12"/><rect x="176" y="176" width="12" height="12"/>
+    <rect x="152" y="204" width="12" height="12"/><rect x="176" y="204" width="12" height="12"/>
+    <rect x="152" y="232" width="12" height="12"/><rect x="176" y="232" width="12" height="12"/>
+    <rect x="224" y="208" width="12" height="12"/><rect x="250" y="208" width="12" height="12"/>
+    <rect x="224" y="236" width="12" height="12"/><rect x="250" y="236" width="12" height="12"/>
+    <rect x="422" y="168" width="12" height="12"/><rect x="448" y="168" width="12" height="12"/>
+    <rect x="422" y="196" width="12" height="12"/><rect x="448" y="196" width="12" height="12"/>
+    <rect x="422" y="224" width="12" height="12"/><rect x="448" y="224" width="12" height="12"/>
+    <rect x="502" y="218" width="12" height="12"/><rect x="526" y="218" width="12" height="12"/>
+    <rect x="502" y="246" width="12" height="12"/><rect x="526" y="246" width="12" height="12"/>
+  </g>
+
+  <!-- ground and road -->
+  <rect x="0" y="330" width="600" height="90" fill="#6fbf73"/>
+  <rect x="0" y="352" width="600" height="68" fill="#4b5563"/>
+  <g fill="#f3f4f6">
+    <rect x="30" y="384" width="50" height="6" rx="3"/>
+    <rect x="130" y="384" width="50" height="6" rx="3"/>
+    <rect x="230" y="384" width="50" height="6" rx="3"/>
+    <rect x="330" y="384" width="50" height="6" rx="3"/>
+    <rect x="430" y="384" width="50" height="6" rx="3"/>
+    <rect x="530" y="384" width="50" height="6" rx="3"/>
+  </g>
+
+  <!-- trees -->
+  <g>
+    <rect x="34" y="292" width="8" height="46" fill="#8a5a3c"/>
+    <circle cx="38" cy="280" r="26" fill="#2f9e4f"/>
+    <circle cx="26" cy="292" r="16" fill="#3fb360"/>
+    <rect x="558" y="300" width="8" height="40" fill="#8a5a3c"/>
+    <circle cx="562" cy="288" r="22" fill="#2f9e4f"/>
+    <circle cx="574" cy="298" r="14" fill="#3fb360"/>
+  </g>
+
+  <!-- recycling bins -->
+  <g>
+    <rect x="300" y="290" width="38" height="50" rx="5" fill="#2563eb"/>
+    <rect x="296" y="284" width="46" height="9" rx="3" fill="#1d4ed8"/>
+    <rect x="346" y="290" width="38" height="50" rx="5" fill="#16a34a"/>
+    <rect x="342" y="284" width="46" height="9" rx="3" fill="#15803d"/>
+    <rect x="392" y="290" width="38" height="50" rx="5" fill="#f59e0b"/>
+    <rect x="388" y="284" width="46" height="9" rx="3" fill="#d97706"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M311 310 l8 -8 l8 8"/>
+    <path d="M357 316 l8 -8 l8 8"/>
+    <path d="M403 310 l8 -8 l8 8"/>
+  </g>
+
+  <!-- recycling truck -->
+  <g>
+    <rect x="70" y="296" width="150" height="66" rx="8" fill="#16a34a"/>
+    <path d="M220 312 h44 q10 0 16 10 l10 20 v20 h-70z" fill="#15803d"/>
+    <path d="M232 322 h26 q6 0 10 7 l6 12 h-42z" fill="#d9f3ff"/>
+    <rect x="70" y="352" width="210" height="12" fill="#14532d"/>
+    <circle cx="120" cy="368" r="17" fill="#1f2937"/><circle cx="120" cy="368" r="7" fill="#9ca3af"/>
+    <circle cx="246" cy="368" r="17" fill="#1f2937"/><circle cx="246" cy="368" r="7" fill="#9ca3af"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 336 l14 -22 l14 22"/>
+    <path d="M138 336 l-8 -0"/>
+    <path d="M152 318 l14 22 l-28 0"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Access Denied - Clean City</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <header>
+        <h1>Clean City</h1>
+    </header>
+
+    <section>
+
+        <h2>Access Denied!</h2>
+
+        <p>You do not have permission to access this page.</p>
+
+        <a href="{% url 'home' %}" class="button">Go to Home</a>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Clean City</p>
+    </footer>
+
+</body>
+</html>

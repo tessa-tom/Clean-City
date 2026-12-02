@@ -1,0 +1,13 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{# Adds the green Clean City colours to every Django admin page #}
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/admin_theme.css' %}">
+{% endblock %}
+
+{# Link back to the combined Admin Dashboard #}
+{% block nav-global %}
+    <a href="{% url 'admin_dashboard' %}" class="dashboard-link">Admin Dashboard</a>
+{% endblock %}

@@ -1,0 +1,176 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clean City - Home</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Clean City</h1>
+        <p>Smart Waste Management System</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+
+        <a href="{% url 'home' %}">Home</a>
+
+        {% if role == 'user' %}
+            <a href="{% url 'request_pickup' %}">Request Pickup</a>
+        {% elif role == 'staff' %}
+            <a href="{% url 'staff_dashboard' %}">My Pickups</a>
+        {% elif role == 'admin' %}
+            <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+        {% else %}
+            <a href="{% url 'signup' %}">Sign Up</a>
+            <a href="{% url 'login' %}">User Login</a>
+            <a href="{% url 'staff_login' %}">Staff Login</a>
+        {% endif %}
+
+        {% if role %}
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+        {% endif %}
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="home-hero">
+
+        <div class="home-hero-text">
+            <span class="home-tag">&#9851; Smart Waste Management</span>
+
+            <h2>Welcome to Clean City!</h2>
+
+            <p class="home-lead">
+                A cleaner city starts with you. Request a waste pickup from
+                your home in a few clicks and let us take care of the rest.
+            </p>
+
+            <p>
+                Our goal is to make waste collection easier, encourage proper
+                waste disposal and create a cleaner and healthier environment.
+            </p>
+
+            <a href="{% url 'request_pickup' %}" class="button">
+                Request Waste Pickup
+            </a>
+        </div>
+
+        <div class="home-hero-image">
+            <img src="{% static 'images/hero.svg' %}"
+                 alt="Illustration of a recycling truck, recycling bins, trees and buildings">
+        </div>
+
+    </section>
+
+    <!-- Highlights -->
+    <div class="home-highlights">
+        <div class="home-highlight"><strong>&#128666;</strong><span>Doorstep pickup</span></div>
+        <div class="home-highlight"><strong>&#9851;</strong><span>Proper recycling</span></div>
+        <div class="home-highlight"><strong>&#128205;</strong><span>Track every request</span></div>
+        <div class="home-highlight"><strong>&#127807;</strong><span>Greener neighbourhood</span></div>
+    </div>
+
+    <!-- Aim Section -->
+    <section>
+        <h2>Our Aim</h2>
+
+        <p>
+            The main aim of Clean City is to connect
+            citizens with waste collection services.
+            It allows users to submit pickup requests
+            and helps the administration manage and
+            monitor waste collection activities.
+        </p>
+
+        <h3>What We Aim to Achieve</h3>
+
+        <ul>
+            <li>Make waste collection simple and convenient.</li>
+            <li>Encourage proper waste segregation.</li>
+            <li>Reduce improper waste disposal.</li>
+            <li>Improve waste collection management.</li>
+            <li>Promote a clean and healthy environment.</li>
+        </ul>
+    </section>
+
+    <!-- How It Works -->
+    <section>
+        <h2>How Clean City Works</h2>
+
+        <div class="home-steps">
+
+            <div class="home-step">
+                <span class="home-step-number">1</span>
+                <h3>Submit a Request</h3>
+                <p>
+                    Citizens sign up, log in and submit a waste pickup
+                    request with the type and quantity of waste.
+                </p>
+            </div>
+
+            <div class="home-step">
+                <span class="home-step-number">2</span>
+                <h3>Admin Assigns a Staff Member</h3>
+                <p>
+                    The admin reviews the request and gives it to a staff
+                    member, along with a pickup date and a recycling center.
+                </p>
+            </div>
+
+            <div class="home-step">
+                <span class="home-step-number">3</span>
+                <h3>Staff Collect and Deliver</h3>
+                <p>
+                    The staff member collects the waste and delivers it
+                    to the recycling center.
+                </p>
+            </div>
+
+            <div class="home-step">
+                <span class="home-step-number">4</span>
+                <h3>Recycled and Completed</h3>
+                <p>
+                    Once the recycling center receives the waste, the request
+                    is marked completed and the recycled quantity is recorded.
+                    You can see the status on your request page.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Environmental Notice -->
+    <aside>
+        <h2>Did You Know?</h2>
+
+        <ul>
+            <li>Recycling one plastic bottle saves enough energy to power a light bulb for several hours.</li>
+            <li>Recycling paper saves trees, water and energy.</li>
+            <li>Glass can be recycled again and again without losing its quality.</li>
+            <li>E-waste contains useful metals, but it must be recycled safely because it can also contain harmful materials.</li>
+            <li>Organic waste can be turned into compost for gardens.</li>
+        </ul>
+
+        <p>
+            <strong>Small Steps, Big Changes!</strong>
+            Start separating your waste today.
+        </p>
+    </aside>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Clean City | Building a Cleaner Tomorrow</p>
+    </footer>
+
+</body>
+</html>

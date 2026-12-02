@@ -1,0 +1,87 @@
+    <h2 id="staff">Staff Management</h2>
+
+    <!-- Add Staff Button -->
+    <a href="{% url 'add_staff' %}">
+        <button type="button">+ Add Staff</button>
+    </a>
+
+    <br><br>
+
+    <table class="data-table">
+
+        <tr>
+            <th>Name</th>
+            <th>Employee ID</th>
+            <th>Phone</th>
+            <th>Login Username</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for staff in staff_members %}
+
+        <tr>
+            <td>{{ staff.name }}</td>
+            <td>{{ staff.employee_id }}</td>
+            <td>{{ staff.phone }}</td>
+            <td>{{ staff.user.username|default:"No login yet" }}</td>
+
+            <td>
+                {% if staff.is_active %}
+                    Active
+                {% else %}
+                    Inactive
+                {% endif %}
+            </td>
+
+            <td>
+
+                <!-- Edit Staff -->
+                <a href="{% url 'edit_staff' staff.id %}">
+                    Edit
+                </a>
+
+                {% if staff.is_active %}
+
+                <!-- Deactivate Staff -->
+                <form method="POST"
+                      action="{% url 'deactivate_staff' staff.id %}"
+                      style="display:inline;">
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Deactivate
+                    </button>
+
+                </form>
+
+                {% else %}
+
+                <!-- Activate Staff -->
+                <form method="POST"
+                      action="{% url 'activate_staff' staff.id %}"
+                      style="display:inline;">
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Activate
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="6">No staff members added yet.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>

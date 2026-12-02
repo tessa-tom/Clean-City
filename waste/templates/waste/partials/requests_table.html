@@ -1,0 +1,112 @@
+        <h2>All Waste Pickup Requests</h2>
+
+        <table class="data-table">
+
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Waste Type</th>
+                <th>Quantity (kg)</th>
+                <th>Preferred Date</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+                <th>Assign to Staff</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for item in requests %}
+
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.email }}</td>
+                <td>{{ item.address }}</td>
+                <td>{{ item.waste_type }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.preferred_date }}</td>
+                <td>{{ item.status }}</td>
+
+                {% with assignment=item.pickupassignment_set.first %}
+
+                <!-- Filled in only after the admin assigns the request -->
+                <td>
+                    {% if assignment %}
+                        Staff: {{ assignment.staff.name }}<br>
+                        Center: {{ assignment.center.center_name|default:"Not Assigned" }}<br>
+                        Pickup Date: {{ item.scheduled_date|default:"Not Scheduled" }}
+                    {% else %}
+                        Not assigned yet
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if item.status == "Completed" %}
+
+                        Completed
+
+                    {% else %}
+
+                    <form method="POST" action="{% url 'assign_request' item.id %}">
+                        {% csrf_token %}
+
+                        <label>Staff Member:</label>
+                        <select name="staff" required>
+                            <option value="">Select Staff</option>
+                            {% for staff in active_staff %}
+                                <option value="{{ staff.id }}"
+                                    {% if staff.id == assignment.staff_id %}selected{% endif %}>
+                                    {{ staff.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <label>Recycling Center:</label>
+                        <select name="center" required>
+                            <option value="">Select Center</option>
+                            {% for center in active_centers %}
+                                <option value="{{ center.id }}"
+                                    {% if center.id == assignment.center_id %}selected{% endif %}>
+                                    {{ center.center_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <label>Pickup Date:</label>
+                        <input type="date"
+                               name="scheduled_date"
+                               min="{{ today|date:'Y-m-d' }}"
+                               value="{{ item.scheduled_date|date:'Y-m-d' }}"
+                               required>
+
+                        <br><br>
+
+                        <button type="submit">
+                            {% if assignment %}Reassign{% else %}Assign{% endif %}
+                        </button>
+                    </form>
+
+                    {% endif %}
+                </td>
+
+                {% endwith %}
+
+                <td>
+                    <a href="{% url 'edit_request' item.id %}">
+                        Edit
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="10">
+                    No pickup requests have been submitted yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>

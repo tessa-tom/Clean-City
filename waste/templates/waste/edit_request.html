@@ -1,0 +1,74 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clean City - Edit Request</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <header>
+        <h1>Clean City</h1>
+        <p>Edit Waste Pickup Request</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+
+        {% if is_admin %}
+            <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+        {% else %}
+            <a href="{% url 'request_pickup' %}">Request Pickup</a>
+        {% endif %}
+    </nav>
+
+    <section>
+
+        <h2>Update Pickup Details</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Name:</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+
+            <label>Email:</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+
+            <label>Pickup Address:</label>
+            {{ form.address }}
+            {{ form.address.errors }}
+
+            <label>Type of Waste:</label>
+            {{ form.waste_type }}
+            {{ form.waste_type.errors }}
+
+            <label>Quantity (kg):</label>
+            {{ form.quantity }}
+            {{ form.quantity.errors }}
+
+            <label>Preferred Pickup Date:</label>
+            {{ form.preferred_date }}
+            {{ form.preferred_date.errors }}
+
+            <label>Description:</label>
+            {{ form.description }}
+            {{ form.description.errors }}
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Clean City | Building a Cleaner Tomorrow</p>
+    </footer>
+
+</body>
+</html>
